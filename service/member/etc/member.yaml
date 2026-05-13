@@ -1,0 +1,22 @@
+Name: member
+Host: 0.0.0.0
+Port: 8086
+
+DB:
+  DataSource: root:root123@tcp(127.0.0.1:3306)/mode_v2?charset=utf8mb4&parseTime=True&loc=Local
+
+CacheRedis:
+  Host: 127.0.0.1:6379
+  Type: node
+
+JwtAuth:
+  Secret: mode-v2-jwt-secret-2024
+  Expire: 720  # 30 days for customer tokens
+
+WxMini:
+  AppID: "wxb40b31b5b04e3b7a"
+  AppSecret: ""   # 在 mp.weixin.qq.com → 开发管理 → 开发设置 中获取
+
+Log:
+  Mode: console
+  Level: info

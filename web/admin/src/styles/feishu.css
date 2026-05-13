@@ -1,0 +1,291 @@
+/* ============================================
+   Feishu Design System - Global Theme
+   ============================================ */
+
+/* --- Card --- */
+.el-card {
+  border: 1px solid #e5e6e8;
+  border-radius: 12px;
+  box-shadow: none;
+  transition: box-shadow 0.2s;
+}
+.el-card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+.el-card__header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f1f5;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2329;
+}
+.el-card__body {
+  padding: 20px;
+}
+
+/* --- Table --- */
+.el-table {
+  --el-table-border-color: #f0f1f5;
+  --el-table-header-bg-color: #f7f8fa;
+  --el-table-header-text-color: #646a73;
+  --el-table-text-color: #1f2329;
+  --el-table-row-hover-bg-color: #f0f7ff;
+  font-size: 13px;
+}
+.el-table th.el-table__cell {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.el-table td.el-table__cell {
+  padding: 10px 0;
+}
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: #fafbfc;
+}
+.el-table .el-table__row:hover > td.el-table__cell {
+  background: #f0f7ff;
+}
+
+/* --- Button --- */
+.el-button {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.el-button--primary {
+  --el-button-bg-color: #3370ff;
+  --el-button-border-color: #3370ff;
+  --el-button-hover-bg-color: #5a8fff;
+  --el-button-hover-border-color: #5a8fff;
+  --el-button-active-bg-color: #2860e1;
+  --el-button-active-border-color: #2860e1;
+}
+.el-button--small {
+  border-radius: 6px;
+}
+.el-button.is-link {
+  border-radius: 0;
+}
+
+/* --- Input --- */
+.el-input__wrapper {
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #d9dce1 inset;
+  transition: box-shadow 0.2s;
+}
+.el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px #b0b4ba inset;
+}
+.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px #3370ff inset;
+}
+.el-textarea__inner {
+  border-radius: 8px;
+}
+
+/* --- Select --- */
+.el-select__wrapper {
+  border-radius: 8px;
+}
+.el-select-dropdown {
+  border-radius: 10px;
+  border: 1px solid #e5e6e8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Dialog --- */
+.el-dialog {
+  border-radius: 16px;
+  overflow: hidden;
+}
+.el-dialog__header {
+  padding: 20px 24px 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.el-dialog__body {
+  padding: 0 24px 16px;
+}
+.el-dialog__footer {
+  padding: 12px 24px 20px;
+}
+
+/* --- Tag --- */
+.el-tag {
+  border-radius: 4px;
+  font-weight: 500;
+  border: none;
+}
+.el-tag--small {
+  border-radius: 4px;
+}
+
+/* --- Pagination --- */
+.el-pagination {
+  --el-pagination-button-bg-color: #fff;
+  --el-pagination-hover-color: #3370ff;
+}
+.el-pager li {
+  border-radius: 6px;
+  font-weight: 500;
+}
+.el-pager li.is-active {
+  background: #3370ff;
+  color: #fff;
+}
+
+/* --- Tabs --- */
+.el-tabs__item {
+  font-weight: 500;
+  color: #646a73;
+}
+.el-tabs__item.is-active {
+  color: #3370ff;
+  font-weight: 600;
+}
+.el-tabs__active-bar {
+  background: #3370ff;
+  height: 3px;
+  border-radius: 3px;
+}
+
+/* --- Collapse --- */
+.el-collapse-item__header {
+  font-weight: 600;
+  color: #1f2329;
+  background: #fafbfc;
+  border-radius: 8px;
+  padding: 0 16px;
+  margin-bottom: 4px;
+}
+.el-collapse-item__wrap {
+  border: none;
+}
+
+/* --- Form --- */
+.el-form-item__label {
+  font-weight: 500;
+  color: #1f2329;
+}
+
+/* --- Switch --- */
+.el-switch.is-checked .el-switch__core {
+  background: #3370ff;
+  border-color: #3370ff;
+}
+
+/* --- Checkbox --- */
+.el-checkbox__input.is-checked .el-checkbox__inner {
+  background: #3370ff;
+  border-color: #3370ff;
+}
+
+/* --- Radio --- */
+.el-radio__input.is-checked .el-radio__inner {
+  background: #3370ff;
+  border-color: #3370ff;
+}
+
+/* --- DatePicker --- */
+.el-date-editor .el-input__wrapper {
+  border-radius: 8px;
+}
+.el-picker-panel {
+  border-radius: 12px;
+  border: 1px solid #e5e6e8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Popover / Tooltip --- */
+.el-popover.el-popper {
+  border-radius: 10px;
+  border: 1px solid #e5e6e8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.el-tooltip__popper {
+  border-radius: 6px;
+}
+
+/* --- Popconfirm --- */
+.el-popconfirm__main {
+  font-size: 14px;
+  color: #1f2329;
+}
+
+/* --- Message --- */
+.el-message {
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 12px 20px;
+}
+
+/* --- Loading --- */
+.el-loading-mask {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* --- Breadcrumb --- */
+.el-breadcrumb__item:last-child .el-breadcrumb__inner {
+  color: #1f2329;
+  font-weight: 600;
+}
+
+/* --- Menu (sidebar) --- */
+.el-menu {
+  border-right: none;
+}
+.el-menu-item.is-active {
+  background: #eef3ff;
+  color: #3370ff;
+  font-weight: 600;
+}
+.el-menu-item:hover {
+  background: #f0f1f5;
+}
+
+/* --- InputNumber --- */
+.el-input-number .el-input__wrapper {
+  border-radius: 8px;
+}
+
+/* --- Upload --- */
+.el-upload-dragger {
+  border-radius: 12px;
+  border: 2px dashed #d9dce1;
+}
+.el-upload-dragger:hover {
+  border-color: #3370ff;
+}
+
+/* --- Steps --- */
+.el-step__head.is-finish {
+  color: #3370ff;
+  border-color: #3370ff;
+}
+.el-step__title.is-finish {
+  color: #3370ff;
+}
+
+/* --- Divider --- */
+.el-divider {
+  border-color: #f0f1f5;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9dce1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b0b4ba;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

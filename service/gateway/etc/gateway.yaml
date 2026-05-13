@@ -1,0 +1,31 @@
+Name: gateway
+Host: 0.0.0.0
+Port: 8080
+
+JwtAuth:
+  Secret: mode-v2-jwt-secret-2024
+  Expire: 24
+
+Routes:
+  - Path: /api/user/
+    Target: http://127.0.0.1:8085
+  - Path: /api/menu/
+    Target: http://127.0.0.1:8081
+  - Path: /api/order/
+    Target: http://127.0.0.1:8082
+  - Path: /api/inventory/
+    Target: http://127.0.0.1:8083
+  - Path: /api/signage/
+    Target: http://127.0.0.1:8084
+  - Path: /api/member/
+    Target: http://127.0.0.1:8086
+  - Path: /api/pay/
+    Target: http://127.0.0.1:8087
+  - Path: /api/notify/
+    Target: http://127.0.0.1:8088
+  - Path: /api/data/
+    Target: http://127.0.0.1:8089
+
+Log:
+  Mode: console
+  Level: info

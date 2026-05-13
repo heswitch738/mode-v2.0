@@ -1,0 +1,47 @@
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.flex-1 { flex: 1; }
+.gap-sm { gap: 12rpx; }
+.gap-md { gap: 16rpx; }
+
+.text-primary { color: #FF6B35; }
+.text-danger { color: #F56C6C; }
+.text-secondary { color: #999999; }
+.text-sm { font-size: 24rpx; }
+.text-md { font-size: 28rpx; }
+.text-lg { font-size: 32rpx; }
+.text-xl { font-size: 36rpx; }
+.font-bold { font-weight: 600; }
+
+.p-md { padding: 24rpx; }
+.px-md { padding-left: 24rpx; padding-right: 24rpx; }
+.py-md { padding-top: 24rpx; padding-bottom: 24rpx; }
+.mt-md { margin-top: 24rpx; }
+.mb-md { margin-bottom: 24rpx; }
+
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.btn-primary {
+  background: #FF6B35;
+  color: #fff;
+  border: none;
+  border-radius: 44rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+}
+
+.price {
+  color: #FF6B35;
+  font-weight: 600;
+}

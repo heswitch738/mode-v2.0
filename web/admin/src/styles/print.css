@@ -1,0 +1,91 @@
+@media print {
+  /* 隐藏导航、侧边栏、按钮等非内容元素 */
+  .el-header,
+  .el-aside,
+  .el-pagination,
+  .el-button,
+  .el-dialog__headerbtn,
+  .print-hide {
+    display: none !important;
+  }
+
+  /* 主内容区域占满 */
+  .el-main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .el-container {
+    height: auto !important;
+  }
+
+  /* 去除背景色，强制黑白 */
+  * {
+    background: transparent !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* 表格样式优化 */
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+
+  th, td {
+    border: 1px solid #333 !important;
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+  }
+
+  th {
+    font-weight: bold !important;
+    background: #eee !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 避免分页断裂 */
+  tr, .el-card, .el-descriptions {
+    page-break-inside: avoid;
+  }
+
+  /* 卡片边框简化 */
+  .el-card {
+    border: 1px solid #ccc !important;
+    border-radius: 0 !important;
+  }
+
+  .el-card__header {
+    border-bottom: 1px solid #ccc !important;
+    padding: 8px 16px !important;
+  }
+
+  /* tag 标签样式 */
+  .el-tag {
+    border: 1px solid #999 !important;
+    background: #f0f0f0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* descriptions 样式 */
+  .el-descriptions__label {
+    font-weight: bold !important;
+  }
+
+  .el-descriptions__cell {
+    border: 1px solid #ccc !important;
+  }
+
+  /* 打印预览弹窗样式覆盖 */
+  .el-dialog__wrapper {
+    position: static !important;
+  }
+
+  .el-overlay {
+    position: static !important;
+    background: transparent !important;
+  }
+}

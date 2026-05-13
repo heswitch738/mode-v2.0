@@ -1,0 +1,14 @@
+Name: order
+Host: 0.0.0.0
+Port: 8082
+
+DB:
+  DataSource: root:root123@tcp(127.0.0.1:3306)/mode_v2?charset=utf8mb4&parseTime=True&loc=Local
+
+CacheRedis:
+  Host: 127.0.0.1:6379
+  Type: node
+
+Log:
+  Mode: console
+  Level: info

@@ -1,0 +1,4 @@
+Host: "0.0.0.0"
+Port: 8087
+DB:
+  DataSource: "root:root123@tcp(127.0.0.1:3306)/mode_v2?charset=utf8mb4&parseTime=True&loc=Local"

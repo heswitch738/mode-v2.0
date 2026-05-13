@@ -1,0 +1,366 @@
+# Menu Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mode-v2-menu
+  namespace: mode-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mode-v2-menu
+  template:
+    metadata:
+      labels:
+        app: mode-v2-menu
+    spec:
+      containers:
+      - name: menu
+        image: mode-v2-menu:latest
+        ports:
+        - containerPort: 8081
+        envFrom:
+        - configMapRef:
+            name: mode-v2-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: menu
+  namespace: mode-v2
+spec:
+  selector:
+    app: mode-v2-menu
+  ports:
+  - port: 8081
+    targetPort: 8081
+---
+# Order Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mode-v2-order
+  namespace: mode-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mode-v2-order
+  template:
+    metadata:
+      labels:
+        app: mode-v2-order
+    spec:
+      containers:
+      - name: order
+        image: mode-v2-order:latest
+        ports:
+        - containerPort: 8082
+        envFrom:
+        - configMapRef:
+            name: mode-v2-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order
+  namespace: mode-v2
+spec:
+  selector:
+    app: mode-v2-order
+  ports:
+  - port: 8082
+    targetPort: 8082
+---
+# Inventory Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mode-v2-inventory
+  namespace: mode-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mode-v2-inventory
+  template:
+    metadata:
+      labels:
+        app: mode-v2-inventory
+    spec:
+      containers:
+      - name: inventory
+        image: mode-v2-inventory:latest
+        ports:
+        - containerPort: 8083
+        envFrom:
+        - configMapRef:
+            name: mode-v2-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: inventory
+  namespace: mode-v2
+spec:
+  selector:
+    app: mode-v2-inventory
+  ports:
+  - port: 8083
+    targetPort: 8083
+---
+# Signage Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mode-v2-signage
+  namespace: mode-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mode-v2-signage
+  template:
+    metadata:
+      labels:
+        app: mode-v2-signage
+    spec:
+      containers:
+      - name: signage
+        image: mode-v2-signage:latest
+        ports:
+        - containerPort: 8084
+        envFrom:
+        - configMapRef:
+            name: mode-v2-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: signage
+  namespace: mode-v2
+spec:
+  selector:
+    app: mode-v2-signage
+  ports:
+  - port: 8084
+    targetPort: 8084
+---
+# User Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mode-v2-user
+  namespace: mode-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mode-v2-user
+  template:
+    metadata:
+      labels:
+        app: mode-v2-user
+    spec:
+      containers:
+      - name: user
+        image: mode-v2-user:latest
+        ports:
+        - containerPort: 8085
+        envFrom:
+        - configMapRef:
+            name: mode-v2-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user
+  namespace: mode-v2
+spec:
+  selector:
+    app: mode-v2-user
+  ports:
+  - port: 8085
+    targetPort: 8085
+---
+# Member Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mode-v2-member
+  namespace: mode-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mode-v2-member
+  template:
+    metadata:
+      labels:
+        app: mode-v2-member
+    spec:
+      containers:
+      - name: member
+        image: mode-v2-member:latest
+        ports:
+        - containerPort: 8086
+        envFrom:
+        - configMapRef:
+            name: mode-v2-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: member
+  namespace: mode-v2
+spec:
+  selector:
+    app: mode-v2-member
+  ports:
+  - port: 8086
+    targetPort: 8086
+---
+# Pay Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mode-v2-pay
+  namespace: mode-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mode-v2-pay
+  template:
+    metadata:
+      labels:
+        app: mode-v2-pay
+    spec:
+      containers:
+      - name: pay
+        image: mode-v2-pay:latest
+        ports:
+        - containerPort: 8087
+        envFrom:
+        - configMapRef:
+            name: mode-v2-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pay
+  namespace: mode-v2
+spec:
+  selector:
+    app: mode-v2-pay
+  ports:
+  - port: 8087
+    targetPort: 8087
+---
+# Notify Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mode-v2-notify
+  namespace: mode-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mode-v2-notify
+  template:
+    metadata:
+      labels:
+        app: mode-v2-notify
+    spec:
+      containers:
+      - name: notify
+        image: mode-v2-notify:latest
+        ports:
+        - containerPort: 8088
+        envFrom:
+        - configMapRef:
+            name: mode-v2-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: notify
+  namespace: mode-v2
+spec:
+  selector:
+    app: mode-v2-notify
+  ports:
+  - port: 8088
+    targetPort: 8088
+---
+# Data Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mode-v2-data
+  namespace: mode-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mode-v2-data
+  template:
+    metadata:
+      labels:
+        app: mode-v2-data
+    spec:
+      containers:
+      - name: data
+        image: mode-v2-data:latest
+        ports:
+        - containerPort: 8089
+        envFrom:
+        - configMapRef:
+            name: mode-v2-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: data
+  namespace: mode-v2
+spec:
+  selector:
+    app: mode-v2-data
+  ports:
+  - port: 8089
+    targetPort: 8089
+---
+# Admin Frontend
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mode-v2-admin
+  namespace: mode-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mode-v2-admin
+  template:
+    metadata:
+      labels:
+        app: mode-v2-admin
+    spec:
+      containers:
+      - name: admin
+        image: mode-v2-admin:latest
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin
+  namespace: mode-v2
+spec:
+  selector:
+    app: mode-v2-admin
+  ports:
+  - port: 80
+    targetPort: 80

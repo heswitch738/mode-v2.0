@@ -1,0 +1,69 @@
+package eleme
+
+import (
+	"encoding/json"
+	"fmt"
+	"log"
+
+	"mode-v2/common/constants"
+	"mode-v2/common/platform"
+)
+
+type Adapter struct {
+	config *platform.PlatformConfig
+}
+
+func New() *Adapter { return &Adapter{} }
+
+func (a *Adapter) PlatformID() int8 { return constants.PlatformEleme }
+func (a *Adapter) Name() string     { return "饿了么" }
+func (a *Adapter) SetConfig(config *platform.PlatformConfig) { a.config = config }
+
+type elemeOrder struct {
+	OrderID    string `json:"orderId"`
+	Status     string `json:"status"`
+	TotalPrice int    `json:"totalPrice"` // 分
+	Remark     string `json:"remark"`
+	Items      []struct {
+		Name      string `json:"name"`
+		Quantity  int    `json:"quantity"`
+		Price     int    `json:"price"` // 分
+		SkuName   string `json:"skuName"`
+	} `json:"items"`
+}
+
+func (a *Adapter) ParseOrder(data []byte) (*platform.PlatformOrder, error) {
+	var raw elemeOrder
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return nil, fmt.Errorf("eleme: parse order failed: %w", err)
+	}
+
+	order := &platform.PlatformOrder{
+		PlatformOrderNo: raw.OrderID,
+		OrderType:       2,
+		Remark:          raw.Remark,
+		TotalAmount:     float64(raw.TotalPrice) / 100,
+		PlatformData:    data,
+	}
+
+	for _, item := range raw.Items {
+		order.Items = append(order.Items, platform.PlatformOrderItem{
+			DishName:  item.Name,
+			Quantity:  item.Quantity,
+			UnitPrice: float64(item.Price) / 100,
+			SpecName:  item.SkuName,
+		})
+	}
+
+	return order, nil
+}
+
+func (a *Adapter) AckOrder(platformOrderNo string) error {
+	log.Printf("[eleme] AckOrder: %s", platformOrderNo)
+	return nil
+}
+
+func (a *Adapter) UpdateOrderStatus(platformOrderNo string, status int8) error {
+	log.Printf("[eleme] UpdateOrderStatus: %s -> %d", platformOrderNo, status)
+	return nil
+}
